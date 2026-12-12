@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои дела</title>
+<style>
+body{font-family:system-ui;background:#f0f0f5;margin:0;padding:20px}
+.box{max-width:500px;margin:auto;background:#fff;padding:20px;border-radius:16px}
+h1{text-align:center}
+input{width:70%;padding:10px;border-radius:8px;border:1px solid #ccc}
+button{padding:10px 14px;border:0;border-radius:8px;background:#6c5ce7;color:#fff}
+.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
+.done{text-decoration:line-through;color:gray}
+.del{background:#ff7675}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Мои дела 📝</h1>
+<input id="t" placeholder="Новое задание...">
+<button onclick="add()">Добавить</button>
+<div id="list"></div>
+<p id="count"></p>
+</div>
+<script>
+let tasks=JSON.parse(localStorage.getItem('tasks')||'[]');
+function save(){localStorage.setItem('tasks',JSON.stringify(tasks));render()}
+function add(){let v=document.getElementById('t').value;if(!v)return;tasks.push({text:v,done:false});document.getElementById('t').value='';save()}
+function render(){let l=document.getElementById('list');l.innerHTML='';tasks.forEach((x,i)=>{l.innerHTML+=`<div class="item"><span class="${x.done?'done':''}" onclick="tasks[${i}].done=!tasks[${i}].done;save()">${x.text}</span><button class="del" onclick="tasks.splice(${i},1);save()">✕</button></div>`});document.getElementById('count').innerText='Всего: '+tasks.length+' | Сделано: '+tasks.filter(x=>x.done).length}
+render();
+</script>
+</body>
+</html>
